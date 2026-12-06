@@ -1,6 +1,6 @@
 # MH6832: Portfolio optimization in a binomial market
 
-## Where to run commands / 在哪里运行
+## Where to run commands
 
 This README is documentation, not an executable program. Do **not** paste its
 English paragraphs, headings, Markdown fences, or `>` symbols into R, Python,

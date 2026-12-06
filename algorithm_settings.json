@@ -1,0 +1,72 @@
+{
+  "status": "working_settings_for_approved_balanced_environment",
+  "environment_file": "environment.json",
+  "task1": {
+    "initial_value": 0,
+    "update": "synchronous",
+    "stopping_max_absolute_change": 1e-10,
+    "terminal_value": 0,
+    "greedy_tie_rule": "lowest_portfolio_number"
+  },
+  "task2": {
+    "initial_policy": "P1_at_every_nonterminal_state",
+    "evaluation_method": "direct_linear_solve",
+    "evaluation_residual_tolerance": 1e-10,
+    "improvement_tie_tolerance": 1e-12,
+    "improvement_tie_rule": "retain_current_action",
+    "value_agreement_tolerance_with_task1_all_states": 1e-08
+  },
+  "task3": {
+    "initial_action_value": 0,
+    "initial_greedy_policy": "P1_at_every_nonterminal_state",
+    "greedy_tie_rule": "lowest_portfolio_number_among_exact_maxima",
+    "episodes_per_run": 200000,
+    "checkpoints": [
+      1000,
+      5000,
+      20000,
+      50000,
+      100000,
+      200000
+    ],
+    "episode_truncation": false,
+    "update": "first_visit_state_action_sample_mean_after_each_complete_episode",
+    "unvisited_state_policy": "retain_previous_policy",
+    "exploring_starts": {
+      "start_distribution": "uniform_over_all_480_feasible_state_action_pairs",
+      "return_sampling_seed": 683201,
+      "action_and_start_sampling_seed": 783201,
+      "evaluation_policy": "learned_deterministic_greedy"
+    },
+    "epsilon_greedy_runs": [
+      {
+        "epsilon": 0.05,
+        "return_sampling_seed": 683202,
+        "action_sampling_seed": 783202
+      },
+      {
+        "epsilon": 0.2,
+        "return_sampling_seed": 683203,
+        "action_sampling_seed": 783203
+      }
+    ],
+    "epsilon_greedy_start": "x0",
+    "checkpoint_evaluation": "known_market_law_with_exploration_retained_for_epsilon_greedy",
+    "final_test": {
+      "policies": [
+        "final_exploring_starts_greedy",
+        "final_epsilon_0.05_policy"
+      ],
+      "fresh_episodes_per_policy": 10000,
+      "return_sampling_seeds": [
+        1683201,
+        1683202
+      ],
+      "action_sampling_seeds": [
+        1783201,
+        1783202
+      ],
+      "start": "x0"
+    }
+  }
+}
